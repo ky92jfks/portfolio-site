@@ -1589,7 +1589,6 @@ section {
 
     }
     
-    /* スマホ表示用（768px以下で縦積みにする場合） */
     .detail_list {
       .detailpage-list-title {
         font-size: 18px;
