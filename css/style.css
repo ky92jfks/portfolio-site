@@ -8,7 +8,7 @@
 }
 
 /* 不要なデフォルトマージンを削除 */
-body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol, li {
+body, h1, h2, h3, h4, p, figure, blockquote, dl, dt, dd, ul, ol, li {
   margin: 0;
   padding: 0;
 }
@@ -912,6 +912,8 @@ section {
   }
 
   .detail_txt {
+    margin-bottom: 80px;
+    
     .detailpage-title {
       font-size: 24px;
       margin-bottom: 14px;
@@ -982,6 +984,83 @@ section {
     .text_supplement {
       font-size: 14px;
       line-height: 2rem;
+    }
+  }
+
+  .detail_list {
+    margin-bottom: 80px;
+
+    /* 見出し */
+    .detailpage-list-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: normal;
+    }
+
+    .detailpage-list-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #cccccc;
+      flex-shrink: 0;
+    }
+
+    /* 表全体（dl） */
+    .list {
+      display: grid;
+      grid-template-columns: 220px 1fr; /* 左列の幅・右列の幅 */
+      border-top: 1px solid #d6d6d6;
+      margin: 0;
+    }
+
+    /* 項目名（dt）と内容（dd）の共通スタイル */
+    .list dt,
+    .list dd {
+      margin: 0;
+      padding: 24px 16px;
+      border-bottom: 1px solid #d6d6d6;
+      line-height: 1.8;
+    }
+
+    .list dt {
+      font-weight: 500;
+    }
+
+    /* 箇条書き（・）のスタイル */
+    .detail-bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .detail-bullet-list li {
+      position: relative;
+      padding-left: 1em;
+    }
+
+    .detail-bullet-list li::before {
+      content: "・";
+      position: absolute;
+      left: 0;
+    }
+
+    /* カラーパレット（色見本） */
+    .color-palette {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .color-box {
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #dcdcdc;
     }
   }
 }
@@ -1508,6 +1587,29 @@ section {
         line-height: 1.8;
       }
 
+    }
+    
+    /* スマホ表示用（768px以下で縦積みにする場合） */
+    .detail_list {
+      .detailpage-list-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+
+      .list {
+        font-size: 15px;
+        grid-template-columns: 1fr;
+      }
+
+      .list dt {
+        padding-bottom: 4px;
+        border-bottom: none;
+        font-weight: bold;
+      }
+
+      .list dd {
+        padding-top: 4px;
+      }
     }
 
     .return_btn {
